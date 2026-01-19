@@ -1,0 +1,22 @@
+
+<div class="container mt-4">
+    <h2 class="bg-danger text-white text-center p-2">Post</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <app-posts-form
+            (emitNewPost)="getNewPost($event)"
+            [editObj]="getEdit"
+            (emitUpdatePost)="getUpdatePost($event)"
+            ></app-posts-form>
+        </div>
+
+        <div class="col-md-8">
+            <app-posts-cards
+            [postObj]="postArr"
+            (emitRemove)="getRemove($event)"
+            (emitEdit)="getEditPost($event)"
+            ></app-posts-cards>
+        </div>
+    </div>
+</div>

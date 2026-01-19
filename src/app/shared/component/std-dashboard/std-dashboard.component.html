@@ -1,0 +1,20 @@
+<div class="container mt-4">
+    <h2 class="bg-success text-white text-center p-2">Students Detail</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <app-std-form
+            (emitNewStd)="getNewStd($event)"
+            [editObj]="getEditObj"
+            (emitUpdateStd)="getUpdateStd($event)"
+            ></app-std-form>
+        </div>
+        <div class="col-md-7">
+            <app-std-list
+            [stdObj]="stdArr"
+            (emitRemove)="getRemove($event)"
+            (emitEdit)="getEdit($event)"
+            ></app-std-list>
+        </div>
+    </div>
+</div>

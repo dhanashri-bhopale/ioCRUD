@@ -1,0 +1,34 @@
+<ng-container *ngIf="todoObj.length > 0; else notodo">
+  <div class="card">
+    <div class="card-body">
+      <ul class="list-group">
+        <li
+          class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let todo of todoObj; trackBy: trackById"
+        >
+          <strong> {{ todo.todoItem }} </strong>
+
+          <div>
+            <button 
+            (click)="onEdit(todo)"
+            class="mr-2" mat-mini-fab color="primary">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button
+            (click)="onRemove(todo)"
+            mat-mini-fab color="warn">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #notodo>
+    <p class="alert alert-warning">
+        No Todo's !!!
+    </p>
+</ng-template>

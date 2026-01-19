@@ -1,0 +1,46 @@
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="text-secondary">
+            {{!isInEditMode ? 'Add Post' : 'Update Post'}} :-
+        </h2>
+        <form #notesForm="ngForm" (ngSubmit)="onAdd()">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input
+                required
+                ngModel
+                name="title"
+                #title="ngModel"
+                type="text" class="form-control">
+
+                <strong class="text-danger" *ngIf="title.touched && title.hasError('required')">
+                    Title is an required Field!!!
+                </strong>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea 
+                required
+                ngModel
+                name="description"
+                #description="ngModel"
+                 id="description" class="form-control"></textarea>
+            </div>
+
+            <strong class="text-danger" *ngIf="description.touched && description.hasError('required')">
+                Description is an Required Field!!!
+            </strong>
+
+            <button
+            *ngIf="!isInEditMode"
+            [disabled]="notesForm.invalid"
+            class="btn-block" mat-raised-button color="primary">Add Notes</button>
+            <button
+            *ngIf="isInEditMode"
+            (click)="onUpdate()"
+            type="button" class="btn-block" mat-raised-button color="accent">Update Notes</button>
+        </form>
+    </div>
+</div>
